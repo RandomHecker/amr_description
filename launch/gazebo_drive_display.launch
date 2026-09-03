@@ -1,0 +1,9 @@
+<launch>
+    <include file="$(find amr_description)/launch/gazebo_drive.launch" />
+    <arg name="model" />
+
+    <node name="rviz" pkg="rviz" type="rviz" args="-d $(find amr_description)/config/display.rviz" />
+    <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" />
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+    <node pkg="tf" type="static_transform_publisher" name="map_to_odom" args="0 0 0 0 0 0 1 map odom 40" />
+</launch>

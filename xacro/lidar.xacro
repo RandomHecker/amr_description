@@ -1,0 +1,43 @@
+<robot name="lidar_gazebo" xmlns:xacro="http://wiki.ros.org/xacro">
+  <xacro:arg name="ns" default=""/>
+  <xacro:arg name="prefix" default=""/>
+
+  <!-- 關鍵：把 arg 映射成全域 property，for 被 include 檔內的 ${prefix}/${ns} -->
+  <xacro:property name="ns"     value="$(arg ns)"/>
+  <xacro:property name="prefix" value="$(arg prefix)"/>
+
+    <gazebo reference="${prefix}lidar">
+        <sensor type="ray" name="rplidar">
+            <pose>0 0 0.06 0 0 0</pose>
+            <visualize>true</visualize>
+            <update_rate>5.5</update_rate>
+            <ray>
+                <scan>
+                    <horizontal>
+                        <!-- 設置每0.25度產生一個射線 -->
+                        <samples>1080</samples> <!-- 270度範圍內每0.25度有1081個射線 -->
+                        <resolution>0.25</resolution> <!-- 每0.25度一個射線 -->
+                        <min_angle>-2.355</min_angle> <!-- 設定最小角度為-135度 -->
+                        <max_angle>2.355</max_angle> <!-- 設定最大角度為135度 -->
+                    </horizontal>
+                </scan>
+                <range>
+                    <min>0.10</min>
+                    <max>30.0</max>
+                    <resolution>0.01</resolution>
+                </range>
+                <noise>
+                    <type>gaussian</type>
+                    <mean>0.0</mean>
+                    <stddev>0.01</stddev>
+                </noise>
+            </ray>
+            <plugin name="gazebo_rplidar" filename="libgazebo_ros_laser.so">
+                <robotNamespace>${ns}</robotNamespace>
+                <topicName>twin_scan</topicName>
+                <frameName>${prefix}lidar</frameName>
+            </plugin>
+        </sensor>
+    </gazebo>
+ 
+</robot>

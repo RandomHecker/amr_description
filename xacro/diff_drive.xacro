@@ -1,0 +1,56 @@
+<robot name="amr_move" xmlns:xacro="http://wiki.ros.org/xacro">
+  <xacro:arg name="ns" default=""/>
+  <xacro:arg name="prefix" default=""/>
+
+  <!-- 關鍵：把 arg 映射成全域 property，for 被 include 檔內的 ${prefix}/${ns} -->
+  <xacro:property name="ns"     value="$(arg ns)"/>
+  <xacro:property name="prefix" value="$(arg prefix)"/>
+
+  <xacro:macro name="joint_trans" params="joint_name">
+    <transmission name="${joint_name}_trans">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="${joint_name}">
+        <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="${joint_name}_motor">
+        <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+        <mechanicalReduction>1</mechanicalReduction>
+      </actuator>
+    </transmission>
+  </xacro:macro>
+
+  <!-- 注意：傳動 joint 名稱也要帶 prefix -->
+  <xacro:joint_trans joint_name="${prefix}left_wheel_joint" />
+  <xacro:joint_trans joint_name="${prefix}right_wheel_joint" />
+
+  <gazebo>
+    <plugin name="differential_drive_controller" filename="libgazebo_ros_diff_drive.so">
+      <robotNamespace>${ns}</robotNamespace>
+
+      <!-- 關閉 Gazebo 側的 TF/odom/joint_states，避免與真機重疊 -->
+      <publishWheelTF>0</publishWheelTF>
+      <publishWheelJointState>0</publishWheelJointState>
+      <publishTf>0</publishTf>
+      <publishOdomTF>0</publishOdomTF>
+      <broadcastTF>0</broadcastTF>
+
+      <alwaysOn>true</alwaysOn>
+      <updateRate>100.0</updateRate>
+      <legacyMode>true</legacyMode>
+
+      <leftJoint>${prefix}left_wheel_joint</leftJoint>
+      <rightJoint>${prefix}right_wheel_joint</rightJoint>
+
+      <wheelSeparation>0.632</wheelSeparation>
+      <wheelDiameter>0.254</wheelDiameter>
+
+      <wheelTorque>30</wheelTorque>
+      <wheelAcceleration>1.8</wheelAcceleration>
+
+      <commandTopic>cmd_vel</commandTopic>   <!-- 最終 /twin/cmd_vel -->
+      <odometryFrame>${prefix}odom</odometryFrame>
+      <odometryTopic>odom</odometryTopic>
+      <robotBaseFrame>${prefix}base_link</robotBaseFrame>
+    </plugin>
+  </gazebo>
+</robot>

@@ -1,0 +1,40 @@
+diff_drive_controller:
+  type: "diff_drive_controller/DiffDriveController"
+  publish_rate: 50.0
+
+  left_wheel: ['left_wheel_joint']
+  right_wheel: ['right_wheel_joint']
+
+  wheel_separation: 0.632  # 根據機器人實際尺寸調整
+  wheel_radius: 0.127      # 根據機器人輪子的半徑調整
+
+  pose_covariance_diagonal: [0.001, 0.001, 10000.0, 0.001, 0.001, 0.03]
+  twist_covariance_diagonal: [0.001, 0.001, 10000.0, 0.001, 0.001, 0.03]
+
+  enable_odom_tf: true
+  odom_frame_id: "odom"
+  base_frame_id: "base_link"
+  publish_cmd: true
+
+  velocity_rolling_window_size: 10
+
+  cmd_vel_timeout: 0.5
+  use_stamped_vel: false
+
+  linear:
+    x:
+      has_velocity_limits: true
+      max_velocity: 1.0
+      min_velocity: -1.0
+      has_acceleration_limits: true
+      max_acceleration: 2.0
+      min_acceleration: -2.0
+
+  angular:
+    z:
+      has_velocity_limits: true
+      max_velocity: 1.5
+      min_velocity: -1.5
+      has_acceleration_limits: true
+      max_acceleration: 3.0
+      min_acceleration: -3.0

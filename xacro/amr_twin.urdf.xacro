@@ -1,0 +1,496 @@
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="amr">
+  <link name="base_link">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.016813 -9.7663E-05 0.42737" />
+      <mass value="25.271" />
+      <inertia ixx="4.692" ixy="0" ixz="0" iyy="4.6199" iyz="0" izz="5.7606" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_wheel">
+    <inertial>
+      <origin rpy="0 0 0" xyz="1.3362E-06 -2.9732E-08 -0.00071826" />
+      <mass value="3.584" />
+      <inertia ixx="0.012957" ixy="4.6323E-09" ixz="-2.5479E-07" iyy="0.012957" iyz="9.5332E-10" izz="0.023691" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/right_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/right_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_wheel_joint" type="continuous">
+      <origin rpy="1.5707963267949 0 0" xyz="-0.0020034805248843 -0.316000029758963 0.126999999999821" />
+      <parent link="base_link" />
+      <child link="right_wheel" />
+      <axis xyz="0 0 -1" />
+  </joint>
+  <link name="left_wheel">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-1.3362E-06 -2.9732E-08 0.00071826" />
+      <mass value="3.584" />
+      <inertia ixx="0.012957" ixy="-4.6323E-09" ixz="-2.5479E-07" iyy="0.012957" iyz="-9.5332E-10" izz="0.023691" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/left_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/left_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_wheel_joint" type="continuous">
+    <origin rpy="1.5707963267949 0 0" xyz="0.00200348052488397 0.316000029758963 0.126999999999821" />
+    <parent link="base_link" />
+    <child link="left_wheel" />
+    <axis xyz="0 0 1" />
+  </joint>
+  <link name="right_front_bearing">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 -0.039238" />
+      <mass value="5.268" />
+      <inertia ixx="0.012957" ixy="4.6323E-09" ixz="-2.5479E-07" iyy="0.012957" iyz="9.5332E-10" izz="0.023691" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/right_front_bearing.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/right_front_bearing.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_front_bearing_joint" type="continuous">
+    <origin rpy="0 0 3.14159265358979" xyz="0.498 -0.298 0.105000000000117" />
+    <parent link="base_link" />
+    <child link="right_front_bearing" />
+    <axis xyz="0 0 -1" />
+    <dynamics damping="1e-2"  friction="1.0"/>
+  </joint>
+  <link name="right_front_wheel">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <mass value="5.268" />
+      <inertia ixx="0.012957" ixy="4.6323E-09" ixz="-2.5479E-07" iyy="0.012957" iyz="9.5332E-10" izz="0.023691" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/right_front_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/right_front_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_front_wheel_joint" type="continuous">
+    <origin rpy="1.5708 0 0" xyz="-0.035499 0 -0.067491" />
+    <parent link="right_front_bearing" />
+    <child link="right_front_wheel" />
+    <axis xyz="0 0 -1" />
+    <dynamics damping="0.0" friction="1.0"/>
+  </joint>
+  <link name="left_front_bearing">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 -0.039238" />
+      <mass value="5.268" />
+      <inertia ixx="0.012957" ixy="4.6323E-09" ixz="-2.5479E-07" iyy="0.012957" iyz="9.5332E-10" izz="0.023691" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/left_front_bearing.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/left_front_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_front_bearing_joint" type="continuous">
+    <origin rpy="0 0 -1.5707963267949" xyz="0.498 0.298 0.105000000000117" />
+    <parent link="base_link" />
+    <child link="left_front_bearing" />
+    <axis xyz="0 0 -1" />
+    <dynamics damping="1e-2"  friction="1.0"/>
+  </joint>
+  <link name="left_front_wheel">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <mass value="5.268" />
+      <inertia ixx="0.012957" ixy="4.6323E-09" ixz="-2.5479E-07" iyy="0.012957" iyz="9.5332E-10" izz="0.023691" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/left_front_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/left_front_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_front_wheel_joint" type="continuous">
+    <origin rpy="1.5708 0 0" xyz="-0.035499 0 -0.067491" />
+    <parent link="left_front_bearing" />
+    <child link="left_front_wheel" />
+    <axis xyz="0 0 -1" />
+    <dynamics damping="0.0" friction="1.0"/>
+  </joint>
+  <link name="right_rear_bearing">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 -0.0392383811162632" />
+      <mass value="5.268" />
+      <inertia ixx="0.012957" ixy="4.6323E-09" ixz="-2.5479E-07" iyy="0.012957" iyz="9.5332E-10" izz="0.023691" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/right_rear_bearing.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/right_rear_bearing.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_rear_bearing_joint" type="continuous">
+    <origin rpy="0 0 1.5707963267949" xyz="-0.498000000000001 -0.298 0.105000000000117" />
+    <parent link="base_link" />
+    <child link="right_rear_bearing" />
+    <axis xyz="0 0 -1" />
+    <dynamics damping="1e-2"  friction="1.0"/>
+  </joint>
+  <link name="right_rear_wheel">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <mass value="5.268" />
+      <inertia ixx="0.012957" ixy="4.6323E-09" ixz="-2.5479E-07" iyy="0.012957" iyz="9.5332E-10" izz="0.023691" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/right_rear_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/right_rear_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_rear_wheel_joint" type="continuous">
+    <origin rpy="1.5708 0 0" xyz="-0.035499 0 -0.067491" />
+    <parent link="right_rear_bearing" />
+    <child link="right_rear_wheel" />
+    <axis xyz="0 0 -1" />
+    <dynamics damping="0.0" friction="1.0"/>
+  </joint>
+  <link name="left_rear_bearing">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 -0.039238" />
+      <mass value="5.268" />
+      <inertia ixx="0.012957" ixy="4.6323E-09" ixz="-2.5479E-07" iyy="0.012957" iyz="9.5332E-10" izz="0.023691" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/left_rear_bearing.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/left_rear_bearing.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_rear_bearing_joint" type="continuous">
+    <origin rpy="0 0 0" xyz="-0.498 0.298 0.105000000000117" />
+    <parent link="base_link" />
+    <child link="left_rear_bearing" />
+    <axis xyz="0 0 -1" />
+    <dynamics damping="1e-2"  friction="1.0"/>
+  </joint>
+  <link name="left_rear_wheel">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <mass value="5.268" />
+      <inertia ixx="0.012957" ixy="4.6323E-09" ixz="-2.5479E-07" iyy="0.012957" iyz="9.5332E-10" izz="0.023691" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/left_rear_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/left_rear_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_rear_wheel_joint" type="continuous">
+    <origin rpy="1.5707963267949 0 0" xyz="-0.0354994580566379 0 -0.0674909882726574" />
+    <parent link="left_rear_bearing" />
+    <child link="left_rear_wheel" />
+    <axis xyz="0 0 -1" />
+    <dynamics damping="0.0" friction="1.0"/>
+  </joint>
+  <link name="lidar">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.00037897 8.5165E-05 0.038527" />
+      <mass value="0.23922" />
+      <inertia ixx="0.00021622" ixy="8.8075E-08" ixz="3.9101E-07" iyy="0.0002191" iyz="2.559E-08" izz="0.00011627" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/lidar.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://amr_description/meshes/lidar.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0.639923073182796 -8.16746733640072E-05 0.13" />
+    <parent link="base_link" />
+    <child link="lidar" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <!-- Links colors  -->
+  <gazebo reference="base_link">
+    <material>Gazebo/White</material>
+  </gazebo>
+  <gazebo reference="right_wheel">
+    <material>Gazebo/DarkGrey</material>
+    <contact>
+      <ode>
+      <kp>1000000.0</kp>
+      <kd>10.0</kd>
+      <mu>1.0</mu>
+      <mu2>1.0</mu2>
+      <max_vel>0.01</max_vel>
+      <min_depth>0.001</min_depth>
+      </ode>
+    </contact>
+  </gazebo>
+  <gazebo reference="left_wheel">
+    <material>Gazebo/DarkGrey</material>
+    <contact>
+      <ode>
+      <kp>1000000.0</kp>
+      <kd>10.0</kd>
+      <mu>1.0</mu>
+      <mu2>1.0</mu2>
+      <max_vel>0.01</max_vel>
+      <min_depth>0.001</min_depth>
+      </ode>
+    </contact>
+  </gazebo>
+  <gazebo reference="right_front_bearing">
+    <material>Gazebo/Grey</material>
+    <contact>
+      <ode>
+      <kp>1000000.0</kp>
+      <kd>10.0</kd>
+      <mu>1.0</mu>
+      <mu2>1.0</mu2>
+      <max_vel>0.01</max_vel>
+      <min_depth>0.001</min_depth>
+      </ode>
+    </contact>
+  </gazebo>
+  <gazebo reference="right_front_wheel">
+    <material>Gazebo/Black</material>
+    <contact>
+      <ode>
+      <kp>1000000.0</kp>
+      <kd>10.0</kd>
+      <mu>1.0</mu>
+      <mu2>1.0</mu2>
+      <max_vel>0.01</max_vel>
+      <min_depth>0.001</min_depth>
+      </ode>
+    </contact>
+  </gazebo>
+  <gazebo reference="left_front_bearing">
+    <material>Gazebo/Grey</material>
+    <contact>
+      <ode>
+      <kp>1000000.0</kp>
+      <kd>10.0</kd>
+      <mu>1.0</mu>
+      <mu2>1.0</mu2>
+      <max_vel>0.01</max_vel>
+      <min_depth>0.001</min_depth>
+      </ode>
+    </contact>
+  </gazebo>
+  <gazebo reference="left_front_wheel">
+    <material>Gazebo/Black</material>
+    <contact>
+      <ode>
+      <kp>1000000.0</kp>
+      <kd>10.0</kd>
+      <mu>1.0</mu>
+      <mu2>1.0</mu2>
+      <max_vel>0.01</max_vel>
+      <min_depth>0.001</min_depth>
+      </ode>
+    </contact>
+  </gazebo>
+  <gazebo reference="right_rear_bearing">
+    <material>Gazebo/Grey</material>
+    <contact>
+      <ode>
+      <kp>1000000.0</kp>
+      <kd>10.0</kd>
+      <mu>1.0</mu>
+      <mu2>1.0</mu2>
+      <max_vel>0.01</max_vel>
+      <min_depth>0.001</min_depth>
+      </ode>
+    </contact>
+  </gazebo>
+  <gazebo reference="right_rear_wheel">
+    <material>Gazebo/Black</material>
+    <contact>
+      <ode>
+      <kp>1000000.0</kp>
+      <kd>10.0</kd>
+      <mu>1.0</mu>
+      <mu2>1.0</mu2>
+      <max_vel>0.01</max_vel>
+      <min_depth>0.001</min_depth>
+      </ode>
+    </contact>
+  </gazebo>
+  <gazebo reference="left_rear_bearing">
+    <material>Gazebo/Grey</material>
+    <contact>
+      <ode>
+      <kp>1000000.0</kp>
+      <kd>10.0</kd>
+      <mu>1.0</mu>
+      <mu2>1.0</mu2>
+      <max_vel>0.01</max_vel>
+      <min_depth>0.001</min_depth>
+      </ode>
+    </contact>
+  </gazebo>
+  <gazebo reference="left_rear_wheel">
+    <material>Gazebo/Black</material>
+    <contact>
+      <ode>
+      <kp>1000000.0</kp>
+      <kd>10.0</kd>
+      <mu>1.0</mu>
+      <mu2>1.0</mu2>
+      <max_vel>0.01</max_vel>
+      <min_depth>0.001</min_depth>
+      </ode>
+    </contact>
+  </gazebo>
+  <gazebo reference="lidar">
+    <material>Gazebo/SkyBlue</material>
+  </gazebo>
+  <!--LinkDescription-->
+  <!-- fixed amr for debug -->
+  <!-- <link name="world" />
+  <joint name="world_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="world"/>
+    <child link="base_link"/>
+  </joint> -->
+  <!-- dummy link -->
+  <!-- <link name="dummy_link"/>
+  <joint name="dummy_joint" type="fixed">
+    <parent link="dummy_link"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint> -->
+  <!-- twin link -->
+  <link name="dummy_link"/>
+  <joint name="dummy_joint" type="fixed">
+    <parent link="dummy_link"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint> 
+</robot>

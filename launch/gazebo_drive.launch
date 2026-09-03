@@ -1,0 +1,13 @@
+<launch>
+    <!-- 載入完整機器人的 URDF (包含車體與驅動) -->
+    <param name="robot_description" command="$(find xacro)/xacro $(find amr_description)/xacro/amr_sensor_drive.xacro" />
+
+    <!-- 啟動 Gazebo -->
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">
+        <arg name="world_name" value="$(find amr_description)/worlds/engine5_B1_modified.world" />
+    </include>
+
+    <!-- 載入機器人模型 -->
+    <node name="spawn_urdf" pkg="gazebo_ros" type="spawn_model"
+          args="-param robot_description -urdf -model amr" />
+</launch>
